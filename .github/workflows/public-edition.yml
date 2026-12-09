@@ -1,0 +1,84 @@
+name: public edition
+# Construit l'édition publique restreinte de la démo (trois pages et sept
+# fichiers de preuve, avec noindex et bandeau) et la vérifie à chaque push sur
+# main et à chaque pull request. Elle n'est publiée sur GitHub Pages que si
+# quelqu'un lance ce workflow à la main depuis main en cochant « deploy », puis
+# approuve le déploiement dans l'environnement github-pages.
+# Voir publication/README.md.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Publier l'édition sur GitHub Pages (approbation de l'environnement github-pages requise)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+# Un run à la fois par branche et par événement ; un run attend au lieu d'être
+# annulé, pour qu'un déploiement lancé à la main ne soit jamais interrompu.
+concurrency:
+  group: public-edition-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: build and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Python dependencies of the verifier
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --disable-pip-version-check --no-input -r requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Repository tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Page checks
+        run: |
+          node tests/check_configurator.cjs output/configurator.html
+          node tests/check_report.cjs output/report.html
+          node tests/check_landing.cjs
+          node tests/check_journey.cjs output
+          node tests/check_theme.cjs output
+          node tests/check_proof_loop.cjs output
+          node tests/check_alignment.cjs output
+      - name: Signed dossier verifies
+        run: python verify.py output --public-key output/evidence.public.pem
+      - name: Edition builder tests
+        run: python -m unittest publication.test_build_public_edition -v
+      - name: Build and check the edition
+        # Les sources sont lues au commit du run, pas dans le dossier de travail.
+        run: |
+          python publication/build_public_edition.py --out "$RUNNER_TEMP/public-edition" --commit "$GITHUB_SHA"
+          python publication/build_public_edition.py --check "$RUNNER_TEMP/public-edition" --commit "$GITHUB_SHA"
+          cat "$RUNNER_TEMP/public-edition/sha256sums.txt"
+      - name: Pages artifact
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: ${{ runner.temp }}/public-edition
+  deploy:
+    # Lancé à la main depuis main avec « deploy » coché ; l'environnement
+    # github-pages doit exiger une approbation (Settings > Environments).
+    name: deploy (approval required)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main' }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write # publier l'artefact sur GitHub Pages
+      id-token: write # l'identité OIDC que deploy-pages présente à GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
