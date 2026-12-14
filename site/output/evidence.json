@@ -1,0 +1,727 @@
+{
+  "schema": "demo-bundle/v1",
+  "prototype_version": "0.1.0",
+  "profile": {
+    "id": "tenir-reg-local-demo",
+    "version": "0.1.0",
+    "unit": "demo-unit",
+    "ceiling": 70000,
+    "resource": "demo-budget",
+    "signal_issuer": "demo-assure",
+    "max_signal_age_seconds": 300,
+    "configuration": {
+      "HOST_SCOPE": "mono-process",
+      "DEDUP_LAYER": "local-registry",
+      "CONCURRENCY": "thread-lock",
+      "UNCERTAINTY": "fail-closed"
+    },
+    "policy": "Montant invalide, budget dépassé ou hypothèse affaiblie : HARD_VETO. Signal absent, invalide ou expiré : HOLD. UNKNOWN conserve la réservation."
+  },
+  "operations": {
+    "autorisation": {
+      "request": {
+        "operation_id": "autorisation",
+        "amount": 20000,
+        "unit": "demo-unit",
+        "signal": {
+          "payload": {
+            "expires_at": 1792404300,
+            "issuer": "demo-assure",
+            "observed_at": 1792404000,
+            "property": "hypothesis-status",
+            "resource": "demo-budget",
+            "schema": "demo-signal/v1",
+            "signal_id": "demo-observation-1",
+            "status": "VERIFIED"
+          },
+          "integrity": {
+            "algorithm": "Ed25519",
+            "canonicalization": "RFC8785",
+            "domain": "TENIR-REG-LOCAL-DEMO-v1",
+            "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+            "payload_sha256": "ac111ae6cc4b5d061334889f6a71f0546d6572bc8c238c5b25f888db2f9e889b",
+            "signature": "3hOLGKiMx3dy9HEIw1pWPMhgHAaycyirP8F6YN1oADOmfr+2yDrvq+05cyOOSOt92WHC83auLv5siTXUQcgwDw=="
+          }
+        },
+        "simulated_outcome": "CONFIRMED"
+      },
+      "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a",
+      "decision": {
+        "verdict": "PASS",
+        "reasons": [
+          "BUDGET_AND_OBSERVATION_VALID"
+        ]
+      },
+      "state": "CONFIRMED",
+      "latest_evidence_sequence": 2
+    },
+    "blocage": {
+      "request": {
+        "operation_id": "blocage",
+        "amount": 5000,
+        "unit": "demo-unit",
+        "signal": {
+          "payload": {
+            "expires_at": 1792404300,
+            "issuer": "demo-assure",
+            "observed_at": 1792404000,
+            "property": "hypothesis-status",
+            "resource": "demo-budget",
+            "schema": "demo-signal/v1",
+            "signal_id": "demo-observation-1",
+            "status": "HYPOTHESIS_WEAKENED"
+          },
+          "integrity": {
+            "algorithm": "Ed25519",
+            "canonicalization": "RFC8785",
+            "domain": "TENIR-REG-LOCAL-DEMO-v1",
+            "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+            "payload_sha256": "b4de23e4d3805e7001ee421f674704dcfc686b24ce6a736f036326e22989bce9",
+            "signature": "lWtb2dwJRRWZOlzdoVqeZQU8COz07a3Aj28M/TP5mFvTQ75NxwK/wY9RSBOpCKSWZH6mqcbHJYrHSb76siDYCg=="
+          }
+        },
+        "simulated_outcome": "CONFIRMED"
+      },
+      "request_hash": "acbcc4eec215d4a4135f12fe8e95e78f426c48ad26a712c959da2c26380aa116",
+      "decision": {
+        "verdict": "HARD_VETO",
+        "reasons": [
+          "HYPOTHESIS_WEAKENED"
+        ]
+      },
+      "state": "BLOCKED",
+      "latest_evidence_sequence": 3
+    },
+    "attente": {
+      "request": {
+        "operation_id": "attente",
+        "amount": 5000,
+        "unit": "demo-unit",
+        "signal": null,
+        "simulated_outcome": "CONFIRMED"
+      },
+      "request_hash": "6bc062b7c4f096ad89df68656e6b674f9ddff52b750d89fb84da597717a32bf8",
+      "decision": {
+        "verdict": "HOLD",
+        "reasons": [
+          "SIGNAL_MISSING"
+        ]
+      },
+      "state": "HELD",
+      "latest_evidence_sequence": 4
+    },
+    "issue-inconnue": {
+      "request": {
+        "operation_id": "issue-inconnue",
+        "amount": 10000,
+        "unit": "demo-unit",
+        "signal": {
+          "payload": {
+            "expires_at": 1792404300,
+            "issuer": "demo-assure",
+            "observed_at": 1792404000,
+            "property": "hypothesis-status",
+            "resource": "demo-budget",
+            "schema": "demo-signal/v1",
+            "signal_id": "demo-observation-1",
+            "status": "VERIFIED"
+          },
+          "integrity": {
+            "algorithm": "Ed25519",
+            "canonicalization": "RFC8785",
+            "domain": "TENIR-REG-LOCAL-DEMO-v1",
+            "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+            "payload_sha256": "ac111ae6cc4b5d061334889f6a71f0546d6572bc8c238c5b25f888db2f9e889b",
+            "signature": "3hOLGKiMx3dy9HEIw1pWPMhgHAaycyirP8F6YN1oADOmfr+2yDrvq+05cyOOSOt92WHC83auLv5siTXUQcgwDw=="
+          }
+        },
+        "simulated_outcome": "UNKNOWN"
+      },
+      "request_hash": "4db83c200ccbbc6f9ec95a26a131fdab079994fa2d5a5f89e1075ea217385cae",
+      "decision": {
+        "verdict": "PASS",
+        "reasons": [
+          "BUDGET_AND_OBSERVATION_VALID"
+        ]
+      },
+      "state": "UNKNOWN",
+      "latest_evidence_sequence": 6
+    }
+  },
+  "records": [
+    {
+      "payload": {
+        "budget_after": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 0,
+          "reserved": 20000
+        },
+        "budget_before": {
+          "available": 70000,
+          "ceiling": 70000,
+          "consumed": 0,
+          "reserved": 0
+        },
+        "decision": {
+          "reasons": [
+            "BUDGET_AND_OBSERVATION_VALID"
+          ],
+          "verdict": "PASS"
+        },
+        "event": "RESERVED_FOR_DISPATCH",
+        "operation_id": "autorisation",
+        "operation_state": "DISPATCHING",
+        "previous_hash": null,
+        "profile": {
+          "ceiling": 70000,
+          "configuration": {
+            "CONCURRENCY": "thread-lock",
+            "DEDUP_LAYER": "local-registry",
+            "HOST_SCOPE": "mono-process",
+            "UNCERTAINTY": "fail-closed"
+          },
+          "id": "tenir-reg-local-demo",
+          "max_signal_age_seconds": 300,
+          "policy": "Montant invalide, budget dépassé ou hypothèse affaiblie : HARD_VETO. Signal absent, invalide ou expiré : HOLD. UNKNOWN conserve la réservation.",
+          "resource": "demo-budget",
+          "signal_issuer": "demo-assure",
+          "unit": "demo-unit",
+          "version": "0.1.0"
+        },
+        "profile_hash": "f72b6f5a8c41fe9ada52f9494c0874e34b3bca1724be2a82274e5e85e9bde303",
+        "prototype_version": "0.1.0",
+        "provider_journal": [],
+        "reference_time": 1792404000,
+        "request": {
+          "amount": 20000,
+          "operation_id": "autorisation",
+          "signal": {
+            "integrity": {
+              "algorithm": "Ed25519",
+              "canonicalization": "RFC8785",
+              "domain": "TENIR-REG-LOCAL-DEMO-v1",
+              "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+              "payload_sha256": "ac111ae6cc4b5d061334889f6a71f0546d6572bc8c238c5b25f888db2f9e889b",
+              "signature": "3hOLGKiMx3dy9HEIw1pWPMhgHAaycyirP8F6YN1oADOmfr+2yDrvq+05cyOOSOt92WHC83auLv5siTXUQcgwDw=="
+            },
+            "payload": {
+              "expires_at": 1792404300,
+              "issuer": "demo-assure",
+              "observed_at": 1792404000,
+              "property": "hypothesis-status",
+              "resource": "demo-budget",
+              "schema": "demo-signal/v1",
+              "signal_id": "demo-observation-1",
+              "status": "VERIFIED"
+            }
+          },
+          "simulated_outcome": "CONFIRMED",
+          "unit": "demo-unit"
+        },
+        "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a",
+        "schema": "demo-evidence/v1",
+        "sequence": 1,
+        "simulation_only": true
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "canonicalization": "RFC8785",
+        "domain": "TENIR-REG-LOCAL-DEMO-v1",
+        "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+        "payload_sha256": "c7b0e779a748eeaa8fa42c631e394af2c8825a567918a6d9017f70d5d0fea808",
+        "signature": "9F71h8v0Up4n6RuToLj+eCHcXCnab3lRY2+Td5cpOPWxIGiJhGzsQp0zsPgxdBSa1Q7V60B0dCEXBmoySghkCw=="
+      }
+    },
+    {
+      "payload": {
+        "budget_after": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 0
+        },
+        "budget_before": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 0,
+          "reserved": 20000
+        },
+        "decision": {
+          "reasons": [
+            "BUDGET_AND_OBSERVATION_VALID"
+          ],
+          "verdict": "PASS"
+        },
+        "event": "PROVIDER_RESULT",
+        "operation_id": "autorisation",
+        "operation_state": "CONFIRMED",
+        "previous_hash": "5f4356f203b6051c32eb769ee4f5fbcc52bec7b5c1a8cde13026233009dcf4b7",
+        "profile": {
+          "ceiling": 70000,
+          "configuration": {
+            "CONCURRENCY": "thread-lock",
+            "DEDUP_LAYER": "local-registry",
+            "HOST_SCOPE": "mono-process",
+            "UNCERTAINTY": "fail-closed"
+          },
+          "id": "tenir-reg-local-demo",
+          "max_signal_age_seconds": 300,
+          "policy": "Montant invalide, budget dépassé ou hypothèse affaiblie : HARD_VETO. Signal absent, invalide ou expiré : HOLD. UNKNOWN conserve la réservation.",
+          "resource": "demo-budget",
+          "signal_issuer": "demo-assure",
+          "unit": "demo-unit",
+          "version": "0.1.0"
+        },
+        "profile_hash": "f72b6f5a8c41fe9ada52f9494c0874e34b3bca1724be2a82274e5e85e9bde303",
+        "prototype_version": "0.1.0",
+        "provider_journal": [
+          {
+            "amount": 20000,
+            "call_id": 1,
+            "operation_id": "autorisation",
+            "outcome": "CONFIRMED",
+            "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a"
+          }
+        ],
+        "reference_time": 1792404000,
+        "request": {
+          "amount": 20000,
+          "operation_id": "autorisation",
+          "signal": {
+            "integrity": {
+              "algorithm": "Ed25519",
+              "canonicalization": "RFC8785",
+              "domain": "TENIR-REG-LOCAL-DEMO-v1",
+              "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+              "payload_sha256": "ac111ae6cc4b5d061334889f6a71f0546d6572bc8c238c5b25f888db2f9e889b",
+              "signature": "3hOLGKiMx3dy9HEIw1pWPMhgHAaycyirP8F6YN1oADOmfr+2yDrvq+05cyOOSOt92WHC83auLv5siTXUQcgwDw=="
+            },
+            "payload": {
+              "expires_at": 1792404300,
+              "issuer": "demo-assure",
+              "observed_at": 1792404000,
+              "property": "hypothesis-status",
+              "resource": "demo-budget",
+              "schema": "demo-signal/v1",
+              "signal_id": "demo-observation-1",
+              "status": "VERIFIED"
+            }
+          },
+          "simulated_outcome": "CONFIRMED",
+          "unit": "demo-unit"
+        },
+        "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a",
+        "schema": "demo-evidence/v1",
+        "sequence": 2,
+        "simulation_only": true
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "canonicalization": "RFC8785",
+        "domain": "TENIR-REG-LOCAL-DEMO-v1",
+        "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+        "payload_sha256": "700de85625dfcd442943997e13a8394597f5304461adc4afe5ac9dcc5df68c9a",
+        "signature": "+wbKH50gWxrZCJvyOVdd1Q4f86+IvqtSSBfQ+e2lWpx/Xe2To8ECwLUeralbaWwKzqkEXhh0/4LHXeIheRezAQ=="
+      }
+    },
+    {
+      "payload": {
+        "budget_after": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 0
+        },
+        "budget_before": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 0
+        },
+        "decision": {
+          "reasons": [
+            "HYPOTHESIS_WEAKENED"
+          ],
+          "verdict": "HARD_VETO"
+        },
+        "event": "NOT_SENT",
+        "operation_id": "blocage",
+        "operation_state": "BLOCKED",
+        "previous_hash": "9a7987baf06d909fc0f7954355582b4dd6e7f07c78bd0cb85407dab005c52ce0",
+        "profile": {
+          "ceiling": 70000,
+          "configuration": {
+            "CONCURRENCY": "thread-lock",
+            "DEDUP_LAYER": "local-registry",
+            "HOST_SCOPE": "mono-process",
+            "UNCERTAINTY": "fail-closed"
+          },
+          "id": "tenir-reg-local-demo",
+          "max_signal_age_seconds": 300,
+          "policy": "Montant invalide, budget dépassé ou hypothèse affaiblie : HARD_VETO. Signal absent, invalide ou expiré : HOLD. UNKNOWN conserve la réservation.",
+          "resource": "demo-budget",
+          "signal_issuer": "demo-assure",
+          "unit": "demo-unit",
+          "version": "0.1.0"
+        },
+        "profile_hash": "f72b6f5a8c41fe9ada52f9494c0874e34b3bca1724be2a82274e5e85e9bde303",
+        "prototype_version": "0.1.0",
+        "provider_journal": [
+          {
+            "amount": 20000,
+            "call_id": 1,
+            "operation_id": "autorisation",
+            "outcome": "CONFIRMED",
+            "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a"
+          }
+        ],
+        "reference_time": 1792404000,
+        "request": {
+          "amount": 5000,
+          "operation_id": "blocage",
+          "signal": {
+            "integrity": {
+              "algorithm": "Ed25519",
+              "canonicalization": "RFC8785",
+              "domain": "TENIR-REG-LOCAL-DEMO-v1",
+              "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+              "payload_sha256": "b4de23e4d3805e7001ee421f674704dcfc686b24ce6a736f036326e22989bce9",
+              "signature": "lWtb2dwJRRWZOlzdoVqeZQU8COz07a3Aj28M/TP5mFvTQ75NxwK/wY9RSBOpCKSWZH6mqcbHJYrHSb76siDYCg=="
+            },
+            "payload": {
+              "expires_at": 1792404300,
+              "issuer": "demo-assure",
+              "observed_at": 1792404000,
+              "property": "hypothesis-status",
+              "resource": "demo-budget",
+              "schema": "demo-signal/v1",
+              "signal_id": "demo-observation-1",
+              "status": "HYPOTHESIS_WEAKENED"
+            }
+          },
+          "simulated_outcome": "CONFIRMED",
+          "unit": "demo-unit"
+        },
+        "request_hash": "acbcc4eec215d4a4135f12fe8e95e78f426c48ad26a712c959da2c26380aa116",
+        "schema": "demo-evidence/v1",
+        "sequence": 3,
+        "simulation_only": true
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "canonicalization": "RFC8785",
+        "domain": "TENIR-REG-LOCAL-DEMO-v1",
+        "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+        "payload_sha256": "e11341201c67045f60149ace5517ea3ab46494c6f4d24c6598e5b9e1fbd9ac5d",
+        "signature": "mwy/XIxeLEBN1uXWwdfEDSN9mZ6u5jZkZo1YCdHCKjcvXzdv/Fpt5ffSx5DFS7UiqQE2Qd/ywCfF9ZWPWifgBQ=="
+      }
+    },
+    {
+      "payload": {
+        "budget_after": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 0
+        },
+        "budget_before": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 0
+        },
+        "decision": {
+          "reasons": [
+            "SIGNAL_MISSING"
+          ],
+          "verdict": "HOLD"
+        },
+        "event": "NOT_SENT",
+        "operation_id": "attente",
+        "operation_state": "HELD",
+        "previous_hash": "a2c82bbdd48603b1c27267d7672943dde0a5ca4d38d8fc9728850e276354ff65",
+        "profile": {
+          "ceiling": 70000,
+          "configuration": {
+            "CONCURRENCY": "thread-lock",
+            "DEDUP_LAYER": "local-registry",
+            "HOST_SCOPE": "mono-process",
+            "UNCERTAINTY": "fail-closed"
+          },
+          "id": "tenir-reg-local-demo",
+          "max_signal_age_seconds": 300,
+          "policy": "Montant invalide, budget dépassé ou hypothèse affaiblie : HARD_VETO. Signal absent, invalide ou expiré : HOLD. UNKNOWN conserve la réservation.",
+          "resource": "demo-budget",
+          "signal_issuer": "demo-assure",
+          "unit": "demo-unit",
+          "version": "0.1.0"
+        },
+        "profile_hash": "f72b6f5a8c41fe9ada52f9494c0874e34b3bca1724be2a82274e5e85e9bde303",
+        "prototype_version": "0.1.0",
+        "provider_journal": [
+          {
+            "amount": 20000,
+            "call_id": 1,
+            "operation_id": "autorisation",
+            "outcome": "CONFIRMED",
+            "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a"
+          }
+        ],
+        "reference_time": 1792404000,
+        "request": {
+          "amount": 5000,
+          "operation_id": "attente",
+          "signal": null,
+          "simulated_outcome": "CONFIRMED",
+          "unit": "demo-unit"
+        },
+        "request_hash": "6bc062b7c4f096ad89df68656e6b674f9ddff52b750d89fb84da597717a32bf8",
+        "schema": "demo-evidence/v1",
+        "sequence": 4,
+        "simulation_only": true
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "canonicalization": "RFC8785",
+        "domain": "TENIR-REG-LOCAL-DEMO-v1",
+        "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+        "payload_sha256": "ef8b4529107a31010b12684f960436d123601f91b7625b12ad67ca0c08b96158",
+        "signature": "JyTzbiuC/P6pBeRhPyH4Q27pTuYmqDSDmap8PK2Fw1BC6VBUCee9iqzmZu9q3zbwmP2tn75bFCIo2Id7BYIeBw=="
+      }
+    },
+    {
+      "payload": {
+        "budget_after": {
+          "available": 40000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 10000
+        },
+        "budget_before": {
+          "available": 50000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 0
+        },
+        "decision": {
+          "reasons": [
+            "BUDGET_AND_OBSERVATION_VALID"
+          ],
+          "verdict": "PASS"
+        },
+        "event": "RESERVED_FOR_DISPATCH",
+        "operation_id": "issue-inconnue",
+        "operation_state": "DISPATCHING",
+        "previous_hash": "455cec25b410bb55372c05eb014e4cc840f36a4fa323d499e9fd4e37ee0a44b9",
+        "profile": {
+          "ceiling": 70000,
+          "configuration": {
+            "CONCURRENCY": "thread-lock",
+            "DEDUP_LAYER": "local-registry",
+            "HOST_SCOPE": "mono-process",
+            "UNCERTAINTY": "fail-closed"
+          },
+          "id": "tenir-reg-local-demo",
+          "max_signal_age_seconds": 300,
+          "policy": "Montant invalide, budget dépassé ou hypothèse affaiblie : HARD_VETO. Signal absent, invalide ou expiré : HOLD. UNKNOWN conserve la réservation.",
+          "resource": "demo-budget",
+          "signal_issuer": "demo-assure",
+          "unit": "demo-unit",
+          "version": "0.1.0"
+        },
+        "profile_hash": "f72b6f5a8c41fe9ada52f9494c0874e34b3bca1724be2a82274e5e85e9bde303",
+        "prototype_version": "0.1.0",
+        "provider_journal": [
+          {
+            "amount": 20000,
+            "call_id": 1,
+            "operation_id": "autorisation",
+            "outcome": "CONFIRMED",
+            "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a"
+          }
+        ],
+        "reference_time": 1792404000,
+        "request": {
+          "amount": 10000,
+          "operation_id": "issue-inconnue",
+          "signal": {
+            "integrity": {
+              "algorithm": "Ed25519",
+              "canonicalization": "RFC8785",
+              "domain": "TENIR-REG-LOCAL-DEMO-v1",
+              "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+              "payload_sha256": "ac111ae6cc4b5d061334889f6a71f0546d6572bc8c238c5b25f888db2f9e889b",
+              "signature": "3hOLGKiMx3dy9HEIw1pWPMhgHAaycyirP8F6YN1oADOmfr+2yDrvq+05cyOOSOt92WHC83auLv5siTXUQcgwDw=="
+            },
+            "payload": {
+              "expires_at": 1792404300,
+              "issuer": "demo-assure",
+              "observed_at": 1792404000,
+              "property": "hypothesis-status",
+              "resource": "demo-budget",
+              "schema": "demo-signal/v1",
+              "signal_id": "demo-observation-1",
+              "status": "VERIFIED"
+            }
+          },
+          "simulated_outcome": "UNKNOWN",
+          "unit": "demo-unit"
+        },
+        "request_hash": "4db83c200ccbbc6f9ec95a26a131fdab079994fa2d5a5f89e1075ea217385cae",
+        "schema": "demo-evidence/v1",
+        "sequence": 5,
+        "simulation_only": true
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "canonicalization": "RFC8785",
+        "domain": "TENIR-REG-LOCAL-DEMO-v1",
+        "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+        "payload_sha256": "e0c56cd58fcb0701a9246ed4257b3fea72ddb430fcdf6fab32363d4b22285edd",
+        "signature": "tZcc4tk9H1wQ3XiheNazpMcP3AiohHa4pTJuC6S7q/2V46lrncJzl39/aduj8sCsElWyBAtqfixizPUb99xrAw=="
+      }
+    },
+    {
+      "payload": {
+        "budget_after": {
+          "available": 40000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 10000
+        },
+        "budget_before": {
+          "available": 40000,
+          "ceiling": 70000,
+          "consumed": 20000,
+          "reserved": 10000
+        },
+        "decision": {
+          "reasons": [
+            "BUDGET_AND_OBSERVATION_VALID"
+          ],
+          "verdict": "PASS"
+        },
+        "event": "PROVIDER_RESULT",
+        "operation_id": "issue-inconnue",
+        "operation_state": "UNKNOWN",
+        "previous_hash": "44685632e75768035ae89e0eb67a562cc3985bf3ce2d50968bae81534126782f",
+        "profile": {
+          "ceiling": 70000,
+          "configuration": {
+            "CONCURRENCY": "thread-lock",
+            "DEDUP_LAYER": "local-registry",
+            "HOST_SCOPE": "mono-process",
+            "UNCERTAINTY": "fail-closed"
+          },
+          "id": "tenir-reg-local-demo",
+          "max_signal_age_seconds": 300,
+          "policy": "Montant invalide, budget dépassé ou hypothèse affaiblie : HARD_VETO. Signal absent, invalide ou expiré : HOLD. UNKNOWN conserve la réservation.",
+          "resource": "demo-budget",
+          "signal_issuer": "demo-assure",
+          "unit": "demo-unit",
+          "version": "0.1.0"
+        },
+        "profile_hash": "f72b6f5a8c41fe9ada52f9494c0874e34b3bca1724be2a82274e5e85e9bde303",
+        "prototype_version": "0.1.0",
+        "provider_journal": [
+          {
+            "amount": 20000,
+            "call_id": 1,
+            "operation_id": "autorisation",
+            "outcome": "CONFIRMED",
+            "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a"
+          },
+          {
+            "amount": 10000,
+            "call_id": 2,
+            "operation_id": "issue-inconnue",
+            "outcome": "UNKNOWN",
+            "request_hash": "4db83c200ccbbc6f9ec95a26a131fdab079994fa2d5a5f89e1075ea217385cae"
+          }
+        ],
+        "reference_time": 1792404000,
+        "request": {
+          "amount": 10000,
+          "operation_id": "issue-inconnue",
+          "signal": {
+            "integrity": {
+              "algorithm": "Ed25519",
+              "canonicalization": "RFC8785",
+              "domain": "TENIR-REG-LOCAL-DEMO-v1",
+              "key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+              "payload_sha256": "ac111ae6cc4b5d061334889f6a71f0546d6572bc8c238c5b25f888db2f9e889b",
+              "signature": "3hOLGKiMx3dy9HEIw1pWPMhgHAaycyirP8F6YN1oADOmfr+2yDrvq+05cyOOSOt92WHC83auLv5siTXUQcgwDw=="
+            },
+            "payload": {
+              "expires_at": 1792404300,
+              "issuer": "demo-assure",
+              "observed_at": 1792404000,
+              "property": "hypothesis-status",
+              "resource": "demo-budget",
+              "schema": "demo-signal/v1",
+              "signal_id": "demo-observation-1",
+              "status": "VERIFIED"
+            }
+          },
+          "simulated_outcome": "UNKNOWN",
+          "unit": "demo-unit"
+        },
+        "request_hash": "4db83c200ccbbc6f9ec95a26a131fdab079994fa2d5a5f89e1075ea217385cae",
+        "schema": "demo-evidence/v1",
+        "sequence": 6,
+        "simulation_only": true
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "canonicalization": "RFC8785",
+        "domain": "TENIR-REG-LOCAL-DEMO-v1",
+        "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+        "payload_sha256": "636924c47b941af275cd60d65d1353be2036f33df5b761a16ec094867f04ec9c",
+        "signature": "0gQqtFVyBGFqv7RYS2tUbZLcXDse3RFHgWnM84lzalKtowM7Nc3BxDj6Ol01W2NtrOx7TPAcsvY2klaTPdY3CA=="
+      }
+    }
+  ],
+  "provider_journal": [
+    {
+      "call_id": 1,
+      "operation_id": "autorisation",
+      "request_hash": "f600d00f9330e59522343d82daff92dfb0586d061aea905982253d1a5a0e106a",
+      "amount": 20000,
+      "outcome": "CONFIRMED"
+    },
+    {
+      "call_id": 2,
+      "operation_id": "issue-inconnue",
+      "request_hash": "4db83c200ccbbc6f9ec95a26a131fdab079994fa2d5a5f89e1075ea217385cae",
+      "amount": 10000,
+      "outcome": "UNKNOWN"
+    }
+  ],
+  "final_budget": {
+    "ceiling": 70000,
+    "consumed": 20000,
+    "reserved": 10000,
+    "available": 40000
+  },
+  "signal_public_key_id": "7c26957defd950a81f91c4f951f08f53e9b5a4b3d4024c67df76c5eda855baf7",
+  "build": {
+    "source_sha256": "4cd93f76250de4c1d5fd9eac6ca253dc3a0f14d34a3f728b6279631383aa7062",
+    "test_results_sha256": "1a9c1d6463754e6b3f8a84764086c348a592b215277f2519e113bbb6baa8d56c"
+  },
+  "attestation": {
+    "payload": {
+      "bundle_sha256": "71fdf9aef7feb20eaf206acd4a7fc320f57f683dfc918fcc32b2a2ee042d3bfd",
+      "record_count": 6,
+      "schema": "demo-dossier/v1"
+    },
+    "integrity": {
+      "algorithm": "Ed25519",
+      "canonicalization": "RFC8785",
+      "domain": "TENIR-REG-LOCAL-DEMO-v1",
+      "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+      "payload_sha256": "b4a31732d80f31c7bbe80f19e7157a1a4eff4f8e70d2e639802c429095c21c02",
+      "signature": "DtITe1k/PYwdo6P22+FwfIJjXBtNcUrnQuokwEn6BYWh4L92woOwPSwv45L0mGElILx/Cewo3dE/+AZkOlEJAw=="
+    }
+  }
+}

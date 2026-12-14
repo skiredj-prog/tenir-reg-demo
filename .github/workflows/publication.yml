@@ -1,0 +1,74 @@
+name: publication
+# REG Alignment Module — édition publique restreinte.
+# Vérifie le site à chaque pull request et à chaque push sur main. Ne publie que si le
+# propriétaire lance ce workflow à la main depuis main en cochant « deploy », puis approuve
+# le déploiement dans l'environnement github-pages (approbation du propriétaire, pas une revue
+# indépendante). Les fichiers servis sont attestés (provenance signée, Sigstore public) avant envoi.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Publier le site (approbation de l'environnement github-pages requise)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: publication-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  check:
+    name: check site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Vérifier le site
+        run: python3 -B -I scripts/verifier_site.py site
+  pages:
+    name: attest and upload
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read # lire le dépôt
+      id-token: write # identité OIDC certifiée par Sigstore pour la signature
+      attestations: write # enregistrer l'attestation de provenance sur le dépôt
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Vérifier le site
+        run: python3 -B -I scripts/verifier_site.py site
+      - name: Empreintes de chaque fichier servi
+        run: |
+          (cd site && find . -type f | sed 's|^\./||' | LC_ALL=C sort | xargs -d '\n' sha256sum) > "$RUNNER_TEMP/SHA256SUMS"
+          cat "$RUNNER_TEMP/SHA256SUMS"
+      - name: Attester la provenance des fichiers servis
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-checksums: ${{ runner.temp }}/SHA256SUMS
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: site
+  deploy:
+    name: deploy (approval required)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main' }}
+    needs: pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write # publier l'artefact sur GitHub Pages
+      id-token: write # identité OIDC présentée par deploy-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

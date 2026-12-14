@@ -1,0 +1,2 @@
+# Les fichiers servis sont scellés octet pour octet : aucune conversion de fin de ligne.
+site/** -text

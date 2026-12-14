@@ -1,0 +1,25 @@
+{
+  "payload": {
+    "files": {
+      "configuration-catalogue.json": "ca29527665438fc0675390bbfaf8c1f98ad85b3c40dfb2b02bc5f92c086e9e96",
+      "configurator.html": "77bece7e7978ac2e54a7c6bd3149e1817e0413fbae4e56337f5530b93606b288",
+      "evidence.json": "74ce98e767ae4c74ee0df242e59f31e895ff800759b4d918d9187c65e7de5f6d",
+      "evidence.public.pem": "5e67d821963f60178095f993083d14ca2cb89528bbc9a7772fff84f1eb5022ae",
+      "report.html": "cb5b8e6c18eecd4eceb38dece449165fe17a02e1bcf5d7467bb16662a08583b1",
+      "signal.public.pem": "e4eda5b50e4192245eb389f76072a1d602b57249c27487869bc47d20f1087d14",
+      "test-results.json": "1a9c1d6463754e6b3f8a84764086c348a592b215277f2519e113bbb6baa8d56c",
+      "verification.json": "7caae6bac8f3436dcba417b403523929cf00580a18b022e3246e3335ac3763b8"
+    },
+    "go_local": true,
+    "production": false,
+    "schema": "demo-files/v2"
+  },
+  "integrity": {
+    "algorithm": "Ed25519",
+    "canonicalization": "RFC8785",
+    "domain": "TENIR-REG-LOCAL-DEMO-v1",
+    "key_id": "73295a823adc3cbc7a1188b728fe0e398d932986cb3b846134b7ed26bde1c062",
+    "payload_sha256": "d4b8c94c7939cb69072c23bdd81e3a0dff7c859a4bdb9ccd8559146acd75cb66",
+    "signature": "lSOJ0AlHSryOtwQoVJvqcBdkDk8sNA25gVfEoyW+IsRAr1rzxkBCWoDlHkgZhwpji6my5Rk5rsiIEvKT8Eh/Bg=="
+  }
+}

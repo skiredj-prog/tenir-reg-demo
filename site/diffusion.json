@@ -1,0 +1,98 @@
+{
+ "schema": "reg-alignment-module/diffusion/v1",
+ "module": "REG Alignment Module",
+ "source_repository": "dépôt de recherche (non public après migration)",
+ "source_commit": "2b2fae6a36dae01040d1783d9786c19cdd749aa8",
+ "edition_recherche_sha256": "1e85da32199d75fd18f81e237e4ef0e3da31533fd3809fd4a2bd3c2968313e39",
+ "outil": "preparer_diffusion.py",
+ "files": [
+  {
+   "path": "index.html",
+   "origine": "transformé",
+   "transformations": [
+    "bandeau REG Alignment Module",
+    "3 lien(s) vers le dépôt de recherche → provenance.html"
+   ],
+   "sha256_edition_recherche": "b1ca910b05dc4b6e6be883d03fb9d8987aefa72dcf7c5b3c789469261e16c904",
+   "sha256": "d1a0040a4e0328a3715f8073aaec66f1af34a55abe326d7d2b51e802c76c3fec",
+   "bytes": 76295
+  },
+  {
+   "path": "output/configuration-catalogue.json",
+   "origine": "identique à l'édition de recherche",
+   "sha256_edition_recherche": "ca29527665438fc0675390bbfaf8c1f98ad85b3c40dfb2b02bc5f92c086e9e96",
+   "sha256": "ca29527665438fc0675390bbfaf8c1f98ad85b3c40dfb2b02bc5f92c086e9e96",
+   "bytes": 976123
+  },
+  {
+   "path": "output/configurator.html",
+   "origine": "transformé",
+   "transformations": [
+    "bandeau REG Alignment Module",
+    "1 lien(s) vers le dépôt de recherche → provenance.html"
+   ],
+   "sha256_edition_recherche": "a0722db4c85bca3413dbda1beb3b7b52dfcecb836c83ef038de437917e37f3c1",
+   "sha256": "9b1de2d84888b3ab03a93c1e2675fcf4dd657cfc92e018ca3e47c36af7059f11",
+   "bytes": 747623
+  },
+  {
+   "path": "output/evidence.json",
+   "origine": "identique à l'édition de recherche",
+   "sha256_edition_recherche": "74ce98e767ae4c74ee0df242e59f31e895ff800759b4d918d9187c65e7de5f6d",
+   "sha256": "74ce98e767ae4c74ee0df242e59f31e895ff800759b4d918d9187c65e7de5f6d",
+   "bytes": 26672
+  },
+  {
+   "path": "output/evidence.public.pem",
+   "origine": "identique à l'édition de recherche",
+   "sha256_edition_recherche": "5e67d821963f60178095f993083d14ca2cb89528bbc9a7772fff84f1eb5022ae",
+   "sha256": "5e67d821963f60178095f993083d14ca2cb89528bbc9a7772fff84f1eb5022ae",
+   "bytes": 113
+  },
+  {
+   "path": "output/receipt.json",
+   "origine": "identique à l'édition de recherche",
+   "sha256_edition_recherche": "854ae561750e8a3b8cc50d7521e0b2996bb89742a2e1feab5add9d56b8ebf622",
+   "sha256": "854ae561750e8a3b8cc50d7521e0b2996bb89742a2e1feab5add9d56b8ebf622",
+   "bytes": 1290
+  },
+  {
+   "path": "output/report.html",
+   "origine": "transformé",
+   "transformations": [
+    "bandeau REG Alignment Module",
+    "2 lien(s) vers le dépôt de recherche → provenance.html"
+   ],
+   "sha256_edition_recherche": "cec81dc775a3d6f0a35b98a0143af68eb9993e8adf0accbcc117fa2c3855c6ec",
+   "sha256": "70c8440f64944358257d8b5f967055d8aee45e0ff2d6e3b36c9803b75d33aea7",
+   "bytes": 258076
+  },
+  {
+   "path": "output/signal.public.pem",
+   "origine": "identique à l'édition de recherche",
+   "sha256_edition_recherche": "e4eda5b50e4192245eb389f76072a1d602b57249c27487869bc47d20f1087d14",
+   "sha256": "e4eda5b50e4192245eb389f76072a1d602b57249c27487869bc47d20f1087d14",
+   "bytes": 113
+  },
+  {
+   "path": "output/test-results.json",
+   "origine": "identique à l'édition de recherche",
+   "sha256_edition_recherche": "1a9c1d6463754e6b3f8a84764086c348a592b215277f2519e113bbb6baa8d56c",
+   "sha256": "1a9c1d6463754e6b3f8a84764086c348a592b215277f2519e113bbb6baa8d56c",
+   "bytes": 27053
+  },
+  {
+   "path": "output/verification.json",
+   "origine": "identique à l'édition de recherche",
+   "sha256_edition_recherche": "7caae6bac8f3436dcba417b403523929cf00580a18b022e3246e3335ac3763b8",
+   "sha256": "7caae6bac8f3436dcba417b403523929cf00580a18b022e3246e3335ac3763b8",
+   "bytes": 78
+  },
+  {
+   "path": "provenance.html",
+   "origine": "généré pour la diffusion",
+   "sha256": "f05c9b8db56e7a09cabca3af0bc8adc849d30325690364132041016d4734fcee",
+   "bytes": 3032
+  }
+ ]
+}
